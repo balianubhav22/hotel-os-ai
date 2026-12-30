@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f7fa;
+  --surface: #ffffff;
+  --surface-muted: #eef1f6;
+  --ink: #172030;
+  --ink-muted: #5a6679;
+  --border: #e2e6ed;
+  --accent: #c68b2e;
+}
+
+.dark {
+  --bg: #0e141d;
+  --surface: #151e2b;
+  --surface-muted: #1c2738;
+  --ink: #e8edf5;
+  --ink-muted: #9aa7ba;
+  --border: #253145;
+  --accent: #d9a14a;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+  }
+
+  .input-field {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(198, 139, 46, 0.2);
+  }
+
+  .btn-primary {
+    background-color: #121a26;
+    color: #ffffff;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+
+  .dark .btn-primary {
+    background-color: #d9a14a;
+    color: #101620;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-muted);
+  }
+}
